@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CriteriaForge Lab</title>
+    <meta
+      name="description"
+      content="CriteriaForge Lab helps freelancers, consultants, and agencies turn vague vendor evaluation into a cleaner decision criteria note, comparison lens, and forwardable internal summary."
+    />
+    <meta property="og:title" content="CriteriaForge Lab" />
+    <meta
+      property="og:description"
+      content="Generate a criteria summary, comparison lens, red-flag note, forwardable email, and next-step ask for buyers still evaluating options."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero__copy">
+          <p class="eyebrow">Evaluation blur -> clearer criteria -> cleaner choice</p>
+          <h1>CriteriaForge Lab</h1>
+          <p class="hero__lede">
+            Turn a vague evaluation process into a sharper decision criteria note, internal
+            comparison lens, and lower-friction next step.
+          </p>
+          <div class="hero__chips">
+            <span>Criteria summary</span>
+            <span>Comparison lens</span>
+            <span>Red flags</span>
+            <span>Forward email</span>
+            <span>Next ask</span>
+          </div>
+        </section>
+
+        <aside class="hero__card">
+          <p class="hero__card-label">Best for</p>
+          <ul>
+            <li>Buyers comparing options</li>
+            <li>Unclear evaluation criteria</li>
+            <li>Internal selection meetings</li>
+            <li>Deals stuck in analysis mode</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--form">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Input</p>
+              <h2>Decision Setup</h2>
+            </div>
+            <button id="sampleButton" class="button button--ghost" type="button">Load sample</button>
+          </div>
+
+          <form id="criteriaForm" class="form-grid">
+            <label class="field field--wide">
+              <span>What outcome are they trying to achieve?</span>
+              <textarea
+                id="goal"
+                name="goal"
+                rows="3"
+                placeholder="Clarify the homepage message, improve lead quality, and support the next campaign launch."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Your offer</span>
+              <input
+                id="offer"
+                name="offer"
+                type="text"
+                placeholder="Homepage rewrite plus conversion messaging sprint"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Main buyer role</span>
+              <input
+                id="buyer"
+                name="buyer"
+                type="text"
+                placeholder="Head of Growth"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>What are they comparing against?</span>
+              <input
+                id="alternatives"
+                name="alternatives"
+                type="text"
+                placeholder="Cheaper copy-only options and doing it internally"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Top decision criterion</span>
+              <input
+                id="criterionOne"
+                name="criterionOne"
+                type="text"
+                placeholder="Quality of strategic thinking"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Second decision criterion</span>
+              <input
+                id="criterionTwo"
+                name="criterionTwo"
+                type="text"
+                placeholder="Speed to a launch-ready outcome"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Third decision criterion</span>
+              <input
+                id="criterionThree"
+                name="criterionThree"
+                type="text"
+                placeholder="Low rework risk"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Strongest proof you have</span>
+              <input
+                id="proof"
+                name="proof"
+                type="text"
+                placeholder="Similar SaaS messaging project that improved demo quality before launch"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="clear">Clear</option>
+                <option value="strategic">Strategic</option>
+                <option value="practical">Practical</option>
+                <option value="executive">Executive</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Build criteria pack</button>
+              <button id="resetButton" class="button button--ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Output</p>
+              <h2>Criteria Pack</h2>
+            </div>
+            <button id="copyButton" class="button button--ghost" type="button">Copy all</button>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <p class="card__label">Criteria summary</p>
+              <p id="criteriaSummary" class="muted">The criteria summary will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Comparison lens</p>
+              <p id="comparisonLens" class="muted">The comparison lens will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Red-flag note</p>
+              <p id="redFlagNote" class="muted">The red-flag note will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Proof angle</p>
+              <p id="proofAngle" class="muted">The proof angle will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Buyer note</p>
+              <p id="buyerNote" class="muted">The buyer note will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Next-step ask</p>
+              <p id="nextAsk" class="muted">The next-step ask will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Forwardable email</p>
+              <pre id="forwardEmail" class="output muted">The forwardable email will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Settlement wallet</p>
+              <div class="wallet-box">
+                <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+                <button id="walletButton" class="button button--ghost button--small" type="button">
+                  Copy wallet
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
